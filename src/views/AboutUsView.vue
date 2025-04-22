@@ -22,6 +22,10 @@ import YoutubeIcon from "../components/icon/youtube.vue";
 import TiktokIcon from "../components/icon/tiktok.vue";
 import { reactive } from "vue";
 // import SnapchatIcon from "./icon/snapchat.vue";
+import {useAboutStore} from "../store/about";
+import { onMounted } from "vue";
+
+const store = useAboutStore();
 
 const socials = reactive([
     {
@@ -126,6 +130,10 @@ const pageData = reactive<PageData>({
         },
     ],
 });
+
+onMounted((()=>{
+    store.getAboutList()
+}))
 </script>
 
 <template>
@@ -274,10 +282,10 @@ const pageData = reactive<PageData>({
                 {{ "ARTISTS" }}
             </p>
 
-            <template v-if="pageData.artists && pageData.artists.length">
+            <template v-if="pageData.artists && store.about.length">
                 <template
-                    v-for="(artist, indx) in pageData.artists"
-                    :key="indx"
+                    v-for="(artist, indx) in store.about"
+                    :key="artist.id"
                 >
                     <div :class="['flex flex-col gap-6', indx ? 'pt-6' : '']">
                         <template v-if="indx">
@@ -285,42 +293,34 @@ const pageData = reactive<PageData>({
                         </template>
 
                         <div :class="['flex flex-col lg:flex-row gap-6 lg:gap-12', indx ? 'pt-6' : '',]">
-                            <template v-if="artist?.photo">
+                            <template v-if="artist?.image">
                                 <div
                                     class="flex flex-col lg:max-w-[20rem] shrink-0 gap-3"
                                 >
                                     <div class="w-full">
                                         <img
                                             class="w-full rounded-2xl object-cover"
-                                            :src="artist.photo.link"
+                                            :src="artist.image"
                                             alt="img main"
                                         />
                                     </div>
 
-                                    <template v-if="artist.photo.subtitle">
+                                    <template v-if="artist.artist.name">
                                         <p
                                             class="font-semibold text-lg lg:text-2xl text-center"
                                         >
-                                            {{ artist.photo.subtitle }}
+                                            {{ artist.artist.name }}
                                         </p>
                                     </template>
                                 </div>
                             </template>
 
-                            <template v-if="artist?.text">
-                                <div>
-                                    <template
-                                        v-for="(text ) in artist.text"
-                                        :key="text"
-                                    >
-                                        <p
-                                            class="not-first:pt-6 first-letter:pl-12 text-justify text-lg lg:text-xl"
-                                        >
-                                            {{ text }}
-                                        </p>
-                                    </template>
-                                </div>
-                            </template>
+                            <p
+                                v-if="artist?.description"
+                                class="not-first:pt-6 first-letter:pl-12 text-justify text-lg lg:text-xl"
+                            >
+                                {{ artist?.artist.name }}
+                            </p>
                         </div>
                     </div>
                 </template>

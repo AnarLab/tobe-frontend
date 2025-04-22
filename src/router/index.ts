@@ -13,7 +13,7 @@ const routes = [
   { path: '/music', name: 'Music', component: MusicView },
   { path: '/videos', name: 'Videos', component: VideosView },
   { path: '/shop', name: 'Shop', component: ShopView },
-  { path: '/artists', name: 'Artists', component: ArtistsView },
+  { path: '/artist', name: 'Artists', component: ArtistsView },
 ]
 
 const router = createRouter({

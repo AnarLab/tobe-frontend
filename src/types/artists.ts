@@ -18,7 +18,6 @@ export interface YouTube {
 
 export interface ArtistImage {
   image: string;
-  ref: string;
   x: string;
   y: string;
   moveY: number;
@@ -36,4 +35,24 @@ export interface Artist {
   other_image: string;
   youtube: YouTube;
   artist_images: ArtistImage[];
+} 
+
+
+
+///////////////////////////////////
+interface AnimaImage {
+  id: number;
+  image: string;
+  x: string;
+  y: string;
+  moveY: number;
+  zIndex: number;
+  width: string;
+  artist_for_home: number;
+}
+export interface ArtistForHome {
+  id: number;
+  images: string[]; //kerakmas
+  artist: Artist;
+  anima_images: AnimaImage[];
 } 

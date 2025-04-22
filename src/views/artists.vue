@@ -1,5 +1,6 @@
 <template>
   <div class="relative">
+    test
     <Swiper
       :modules="modules"
       :autoHeight="true"
@@ -85,6 +86,7 @@ watch(
 //   }
 // )
 onMounted(()=>{
-  store.fetchArtists()
+  if(!store.artists.length)
+    store.fetchArtists()
 })
 </script>

@@ -1,18 +1,17 @@
 import { defineStore } from 'pinia'
-// import artists from '../constants/artists'
-import type { Artist } from '../types/artists'
+import type { Music } from '../types/musics'
 import axios from '../plugins/axios'
 
-export const useArtistsStore = defineStore('artists', {
+export const useMusicStore = defineStore('musics', {
   state: () => ({
-    artists: [] as Artist | []
+    musics: [] as Music[] | []
   }),
   actions: {
-    async fetchArtists(){
+    async fetchMusics(){
       try {
-        const res = await axios.get('artists/')
-        this.artists = res.data
-        console.log('Artists fetched successfully')
+        const res = await axios.get('music/')
+        this.musics = res.data
+        console.log('Musics fetched successfully')
       } catch (error: any) {
         throw new Error(error)
       }
