@@ -1,3 +1,4 @@
+import type { Shop } from "./shop";
 export interface SocialLink {
   name: string;
   icon: any; // Agar siz aniq turdagi ikonani ishlatsangiz, bu yerda uni `JSX.Element` yoki boshqa turga o'zgartiring
@@ -35,6 +36,7 @@ export interface Artist {
   other_image: string;
   youtube: YouTube;
   artist_images: ArtistImage[];
+  shops: Shop[];
 } 
 
 
