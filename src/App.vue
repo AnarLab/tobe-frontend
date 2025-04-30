@@ -39,7 +39,7 @@ const socials = reactive([
     {
         label: "YouTube",
         icon: YoutubeIcon,
-        href: "https://www.youtube.com/channel/UCd192L6z8o7K9a93-35qO6w",
+        href: "https://www.youtube.com/@tobeden",
 
         title: "@tobemde",
     },
@@ -51,7 +51,7 @@ const socials = reactive([
     {
         label: "Tiktok",
         icon: TiktokIcon,
-        href: "https://www.youtube.com/channel/UCd192L6z8o7K9a93-35qO6w",
+        href: "https://www.tiktok.com/@tobemde",
 
         title: "@tobemde",
     },
