@@ -1,13 +1,12 @@
 import type { Shop } from "./shop";
 export interface SocialLink {
   name: string;
-  icon: any; // Agar siz aniq turdagi ikonani ishlatsangiz, bu yerda uni `JSX.Element` yoki boshqa turga o'zgartiring
   link: string;
 }
 
 export interface Playlist {
-  name: string;
-  year: number;
+  title: string;
+  created_year: number;
   image: string;
   link: string;
 }
@@ -31,9 +30,9 @@ export interface Artist {
   name: string;
   tag: string;
   socials: SocialLink[];
-  profile_image: string;
+  backgroud_profie_img: string;
   playlists: Playlist[];
-  other_image: string;
+  tour_schedule_img: string;
   youtube: YouTube;
   artist_images: ArtistImage[];
   shops: Shop[];

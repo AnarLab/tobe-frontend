@@ -13,7 +13,7 @@
             @swiper="(swiper) => (ArtistSwiper = swiper)"
         >
             <SwiperSlide
-                v-for="artist in artistsData"
+                v-for="artist in store.artists"
                 :key="artist.id"
                 class="h-full"
             >
@@ -21,10 +21,10 @@
                     <Hero :artist="artist" />
                     <Playlists :playlists="artist.playlists" />
                     <section
-                        v-if="artist.other_image"
+                        v-if="artist.tour_schedule_img"
                         class="max-w-[600px] w-[95wv] mx-auto"
                     >
-                        <img :src="artist.other_image" alt="image" />
+                        <img :src="artist.tour_schedule_img" alt="image" />
                     </section>
                     <Youtube v-if="artist.youtube" :youtube="artist.youtube" />
                     <ArtistImages :images="artist.artist_images" />
