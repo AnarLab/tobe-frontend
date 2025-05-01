@@ -1,7 +1,8 @@
 <script setup lang="ts">
-import { ref, reactive } from 'vue'
-import gsap from 'gsap'
-import ScrollTrigger from 'gsap/ScrollTrigger'
+import { ref, reactive } from "vue";
+import gsap from "gsap";
+import { useRoute } from "vue-router";
+import ScrollTrigger from "gsap/ScrollTrigger";
 import bars from "./constants/menu";
 import barsSvg from "./assets/icons/HeroiconsBars4.svg";
 import closeSvg from "./assets/icons/MdiWindowClose.svg";
@@ -15,12 +16,13 @@ import YoutubeIcon from "./components/icon/youtube.vue";
 import TiktokIcon from "./components/icon/tiktok.vue";
 
 const isOpenMenu = ref(false);
+const route = useRoute();
 
 function openMenu() {
     isOpenMenu.value = !isOpenMenu.value;
 }
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 const socials = reactive([
     {
@@ -67,32 +69,18 @@ const socials = reactive([
         title: "+7 708 598 95 37",
     },
 ]);
-
-// const boxRef = ref(null)
-
-// onMounted(() => {
-//   gsap.to(boxRef.value, {
-//     y: 100, // Obyektni 300px o'ngga harakatlantirish
-//     duration: 1,
-//     scrollTrigger: {
-//       trigger: boxRef.value,
-//       start: "bottom 100%", // Sahifada 80% joyda turganda boshlanadi
-//       end: "bottom 20%", // 20% ga kelganda tugaydi
-//       scrub: true // Skrollga qarab moslashuvchan harakat
-//     }
-//   })
-// })
 </script>
 
 <template>
-  <div class="">
-    <!-- salom
-    <p>{{ $t('welcome') }}</p> -->
-    <div class="flex justify-end">
+    <div class="">
+        <div class="flex justify-end">
             <div
                 @click="openMenu"
                 id="bar"
-                class="md:hidden absolute cursor-pointer top-3 right-3 z-10"
+                :class="[
+                    'cursor-pointer top-3 right-3 z-10',
+                    route.path === '/shop' ? 'hidden' : 'md:hidden absolute',
+                ]"
             >
                 <img :src="barsSvg" alt="bars" />
             </div>
@@ -165,9 +153,9 @@ const socials = reactive([
                 </div>
             </Teleport>
         </div>
-    <RouterView/>
-    <!-- <div class="h-[300vh] flex items-center justify-center">
+        <RouterView />
+        <!-- <div class="h-[300vh] flex items-center justify-center">
       <div ref="boxRef" class="w-20 h-20 bg-blue-500"></div>
     </div> -->
-  </div>
+    </div>
 </template>

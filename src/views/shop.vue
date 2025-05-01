@@ -1,21 +1,20 @@
 <template>
     <main id="shop">
         <section id="shop">
-            <header class="container">
-                <nav class="py-4">
-                    <ul class="flex justify-between items-center">
-                        <li class="logo">
-                            <RouterLink to="/" class="inline-block w-24">
-                                <img
-                                    class="w-full h-full object-contain"
-                                    src="../assets/icons/main-logo.png"
-                                    alt="Logo"
-                                />
-                            </RouterLink>
-                        </li>
-                    </ul>
+            <!-- <header class="container">
+                <nav class="py-10">
+                    <RouterLink to="/" class="inline-block w-24">
+                        <img
+                            class="w-full h-full object-contain rotate-90"
+                            src="../assets/icons/main-logo.png"
+                            alt="Logo"
+                        />
+                    </RouterLink>
                 </nav>
-            </header>
+            </header> -->
+            <div class="py-10">
+                <TheHeader :bars="[]" :has-socials="false" :has-logo="true" />
+            </div>
             <div class="shop-list pt-10 space-y-12">
                 <!-- <pre>{{ store.artists }}</pre> -->
 
@@ -58,7 +57,11 @@
                             >
                                 <template v-for="shop in artist.shops" :key="i">
                                     <swiper-slide>
-                                        <div class="shop-item-card p-4 group">
+                                        <a
+                                            :href="shop.url"
+                                            class="shop-item-card p-4 group"
+                                            target="_blank"
+                                        >
                                             <div class="relative">
                                                 <img
                                                     class="w-full aspect-square object-cover"
@@ -90,10 +93,10 @@
                                                             shop.price
                                                         )
                                                     }}
-                                                    UZS
+                                                    KZT
                                                 </p>
                                             </div>
-                                        </div>
+                                        </a>
                                     </swiper-slide>
                                 </template>
                             </swiper>
@@ -133,6 +136,7 @@ import FormatNumberWithSpace from "../helpers/FormatNumberWithSpace";
 import "swiper/css";
 
 import { Navigation, Autoplay } from "swiper/modules";
+import TheHeader from "../components/TheHeader.vue";
 const modules = [Navigation, Autoplay];
 
 const store = useArtistsStore();
