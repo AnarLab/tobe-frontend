@@ -4,11 +4,10 @@ import TheFooter from "../components/TheFooter.vue";
 import logo from "../assets/icons/main-logo.png";
 
 import { reactive } from "vue";
-import {useAboutStore} from "../store/about";
+import { useAboutStore } from "../store/about";
 import { onMounted } from "vue";
 
 const store = useAboutStore();
-
 
 type PageData = {
     main: {
@@ -68,23 +67,25 @@ const pageData = reactive<PageData>({
     ],
 });
 
-onMounted((()=>{
-    store.getAboutList()
-}))
+onMounted(() => {
+    store.getAboutList();
+});
 </script>
 
 <template>
     <div class="min-h-svh flex flex-col">
         <div
-            class="grow  max-w-[80rem] w-fit mx-auto px-6 text-white flex flex-col gap-6 lg:gap-16 py-16"
+            class="grow max-w-[80rem] w-fit mx-auto px-6 text-white flex flex-col gap-6 lg:gap-16 py-16"
         >
             <div class="flex flex-col gap-24 lg:gap-48">
-                <h2 class="font-light text-center text-3xl lg:pt-32 lg:text-8xl uppercase">
+                <h2
+                    class="font-light text-center text-2xl lg:pt-32 lg:text-8xl uppercase"
+                >
                     {{ "OZIMYZ ZHAILY" }}
                 </h2>
 
                 <div
-                    class="flex flex-col items-center justify-center lg:flex-row gap-24 lg:gap-64  pb-12 lg:pb-32"
+                    class="flex flex-col items-center justify-center lg:flex-row gap-24 lg:gap-64 pb-12 lg:pb-32"
                 >
                     <RouterLink to="/">
                         <img
@@ -95,7 +96,7 @@ onMounted((()=>{
                     </RouterLink>
 
                     <p
-                        class="font-light text-3xl lg:text-4xl text-center whitespace-pre-wrap"
+                        class="font-light text-2xl lg:text-4xl text-center whitespace-pre-wrap"
                     >
                         {{ "TOBE \nMUSICALYQ BIRLESTIGI" }}
                     </p>
@@ -114,7 +115,9 @@ onMounted((()=>{
                         </div>
 
                         <template v-if="pageData.main.photo.subtitle">
-                            <p class="font-semibold text-lg lg:text-2xl text-center">
+                            <p
+                                class="font-semibold text-lg lg:text-2xl text-center"
+                            >
                                 {{ pageData.main.photo.subtitle }}
                             </p>
                         </template>
@@ -124,9 +127,9 @@ onMounted((()=>{
                 <template v-if="pageData.main?.text">
                     <div>
                         <template
-                            v-for="(text) in pageData.main.text"
+                            v-for="text in pageData.main.text"
                             :key="text"
-                            >
+                        >
                             <p
                                 class="not-first:pt-6 first-letter:pl-12 text-justify text-lg lg:text-xl"
                             >
@@ -151,7 +154,12 @@ onMounted((()=>{
                             <div class="w-full border rotate-[2deg]" />
                         </template>
 
-                        <div :class="['flex flex-col lg:flex-row gap-6 lg:gap-12', indx ? 'pt-6' : '',]">
+                        <div
+                            :class="[
+                                'flex flex-col lg:flex-row gap-6 lg:gap-12',
+                                indx ? 'pt-6' : '',
+                            ]"
+                        >
                             <template v-if="artist?.image">
                                 <div
                                     class="flex flex-col lg:max-w-[20rem] shrink-0 gap-3"

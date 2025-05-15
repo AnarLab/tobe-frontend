@@ -3,7 +3,7 @@
         <ul
             v-if="hasMenu"
             :class="[
-                'absolute top-1/2 left-4 -translate-y-1/2 max-w-min flex-col justify-center items-end gap-1 ml-4',
+                'absolute top-1/2 left-4 -translate-y-1/2 max-w-min hidden md:flex flex-col justify-center items-end gap-1 ml-4',
             ]"
         >
             <li class="hovercrimson" v-for="bar in bars" :key="bar.href">

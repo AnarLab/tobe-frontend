@@ -105,8 +105,10 @@ const socials = reactive([
                     </div>
 
                     <div class="flex flex-col grow gap-30">
-                        <div class="pt-10">
-                            <ul class="ml-6 space-y-2">
+                        <div class="pt-10 grow">
+                            <ul
+                                class="flex flex-col gap-5 items-center text-white"
+                            >
                                 <li
                                     class="hovercrimson"
                                     v-for="bar in bars"
@@ -116,7 +118,7 @@ const socials = reactive([
                                         :to="bar.href"
                                         @click="openMenu"
                                     >
-                                        <span class="text-3xl font-medium">{{
+                                        <span class="text-xl font-medium">{{
                                             bar.label
                                         }}</span>
                                     </RouterLink>
@@ -124,8 +126,8 @@ const socials = reactive([
                             </ul>
                         </div>
 
-                        <div class="pl-6">
-                            <ul class="flex flex-col gap-4">
+                        <div class="pl-6 pb-8">
+                            <ul class="flex justify-center gap-8">
                                 <li
                                     v-for="social in socials"
                                     :key="social.href"
@@ -138,13 +140,9 @@ const socials = reactive([
                                         class="flex items-center gap-3 font-medium text-xl leading-6"
                                     >
                                         <component
-                                            class="h-8"
+                                            class="h-6"
                                             :is="social.icon"
                                         />
-
-                                        <template v-if="social.title">
-                                            {{ social.title }}
-                                        </template>
                                     </a>
                                 </li>
                             </ul>

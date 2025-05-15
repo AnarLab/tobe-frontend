@@ -13,7 +13,11 @@
                 </nav>
             </header> -->
             <div class="py-10">
-                <TheHeader :bars="[]" :has-socials="false" :has-logo="true" />
+                <TheHeader
+                    :has-menu="true"
+                    :has-socials="false"
+                    :has-logo="true"
+                />
             </div>
             <div class="shop-list pt-10 space-y-12">
                 <!-- <pre>{{ store.artists }}</pre> -->
