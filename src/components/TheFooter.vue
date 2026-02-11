@@ -14,6 +14,9 @@
     </div>
     <h3 class="text-sm md:text-xl min-w-max">© {{ year }}</h3>
   </div>
+  <div class="text-center py-2 text-xs md:text-sm">
+    Powered by CSOG
+  </div>
 </footer>
 </template>
 
